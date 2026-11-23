@@ -21,6 +21,7 @@
 #include <xlOil/ExcelUI.h>      // variantToExcelObj
 
 #include <algorithm>
+#include <cmath>
 #include <cwctype>
 #include <string>
 #include <vector>
@@ -224,14 +225,58 @@ namespace egtools::functions
             SystemTimeToVariantTime(&nd, &todayV);
             const int today = (int)todayV;
 
+            // 날짜 인수: 생략만 오늘. 날짜 직렬값(숫자)·DATEVALUE로 변환되는 문자열만
+            // 받고, 그 밖의 모든 값(빈 셀·빈 문자열·논리값·오류·범위 밖 숫자·해석
+            // 불가 문자열)은 #VALUE!. 이상값을 오늘로 대체하면 사용자가 엉뚱한 날짜의
+            // 환율을 정상값으로 믿고 쓰게 된다.
             int target = today;
-            if (!dateObj.isMissing() &&
-                (dateObj.type() == ExcelType::Num || dateObj.type() == ExcelType::Int))
+            if (!dateObj.isMissing())
             {
-                const int d = dateObj.get<int>(0);
-                if (d > 2) target = d;
+                double v = 0;
+                if (dateObj.type() == ExcelType::Num || dateObj.type() == ExcelType::Int)
+                    v = dateObj.get<double>(0);
+                else if (dateObj.type() == ExcelType::Str)
+                {
+                    const std::wstring s = trimW(dateObj.toString());
+                    if (s.empty()) return returnValue(CellError::Value);
+                    auto dateValue = [](const std::wstring& t, double& out)
+                    {
+                        auto [dv, rc] = tryCallExcel(msxll::xlfDatevalue, ExcelObj(t));
+                        if (rc != 0 ||
+                            (dv.type() != ExcelType::Num && dv.type() != ExcelType::Int))
+                            return false;
+                        out = dv.get<double>(0);
+                        return true;
+                    };
+                    if (!dateValue(s, v))
+                    {
+                        // 한국식 "2026.11.20"(끝 마침표 포함)은 DATEVALUE가 못 읽는다
+                        // → '.'을 '-'로 바꿔 한 번 더 시도.
+                        std::wstring alt = s;
+                        while (!alt.empty() && alt.back() == L'.') alt.pop_back();
+                        if (alt.find(L'.') == std::wstring::npos) return returnValue(CellError::Value);
+                        std::replace(alt.begin(), alt.end(), L'.', L'-');
+                        if (!dateValue(alt, v)) return returnValue(CellError::Value);
+                    }
+                }
+                else
+                    return returnValue(CellError::Value);
+
+                // 1900 날짜 체계의 유효 범위: 1900-01-01(1) ~ 9999-12-31(2958465).
+                // 소수부(시각)는 버린다.
+                if (!std::isfinite(v) || v < 1 || v >= 2958466)
+                    return returnValue(CellError::Value);
+                target = (int)std::floor(v);
             }
             if (target > today) return returnValue(CellError::Value);
+
+            // smbs 고시는 1990-03-02(시장평균환율제 시작)부터 — 그 이전은 조회 없이
+            // #N/A. =EXRATE("USD",2026-11-20)처럼 뺄셈이 된 입력(1995=1905년)도
+            // 여기서 즉시 걸린다.
+            double firstV = 0;
+            SYSTEMTIME first{ 1990, 3, 0, 2, 0, 0, 0, 0 };
+            SystemTimeToVariantTime(&first, &firstV);
+            if (target < (int)firstV) return returnValue(CellError::NA);
 
             for (int t = target; t >= target - 10; --t)
             {

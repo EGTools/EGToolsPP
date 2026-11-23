@@ -407,7 +407,7 @@
     "SHEETLIST": { "desc": "傳回呼叫活頁簿中可見工作表名清單。", "args": [ { "name": "開始", "help": "起始表編號/名稱(預設: 第一個)" }, { "name": "結束", "help": "結束表編號/名稱(預設: 最後)" }, { "name": "僅中間", "help": "TRUE 排除起訖表" }, { "name": "排除目前表", "help": "TRUE 排除目前工作表(預設)" } ] },
     "TOTALPAGES": { "desc": "依目前列印設定的總頁數(列印前請重新計算)。", "args": [ { "name": "忽略起始號", "help": "TRUE 忽略起始頁碼設定從 1 起" } ] },
     "RESTAPI": { "desc": "呼叫 REST API 並傳回回應文字。", "args": [ { "name": "網址", "help": "API URL(含 GET 參數)" }, { "name": "方法", "help": "\"GET\"(預設)、\"POST\"、\"PUT\"、\"PATCH\"、\"DELETE\" 等" }, { "name": "要求標頭", "help": "名稱/值兩欄範圍" }, { "name": "要求本文", "help": "要求本文文字" } ] },
-    "EXRATE": { "desc": "查詢指定日期的韓元基準匯率(最多回溯 10 天)。", "args": [ { "name": "貨幣", "help": "3 位代碼，如 USD(預設)、EUR、JPY…" }, { "name": "日期", "help": "查詢日期(預設: 今天)" } ] },
+    "EXRATE": { "desc": "查詢指定日期的韓元基準匯率(最多回溯 10 天)。", "args": [ { "name": "貨幣", "help": "3 位代碼，如 USD(預設)、EUR、JPY…" }, { "name": "日期", "help": "日期或日期文字，如 \"2026-11-20\"(預設: 今天) — 無法解析時傳回 #VALUE!" } ] },
     "IMPORTTEXT": { "desc": "將文字檔(本機路徑/URL)匯入為陣列。", "args": [ { "name": "路徑", "help": "本機檔案路徑或 URL" }, { "name": "分隔符", "help": "分隔文字(預設 Tab)，{1,3} 等遞增數字為固定寬度欄" }, { "name": "略過列", "help": "略過的列數 — 負數從末尾" }, { "name": "擷取列", "help": "擷取的列數 — 負數從末尾" }, { "name": "編碼", "help": "預設 \"utf-8\" — windows-1252、euc-kr 等" }, { "name": "地區設定", "help": "數字解析地區，如 \"de-DE\"" } ] },
     "IMPORTCSV": { "desc": "將 CSV 檔(本機路徑/URL)匯入為陣列 — 逗號分隔、UTF-8。", "args": [ { "name": "路徑", "help": "本機檔案路徑或 URL" }, { "name": "略過列", "help": "略過的列數 — 負數從末尾" }, { "name": "擷取列", "help": "擷取的列數 — 負數從末尾" }, { "name": "地區設定", "help": "數字解析地區，如 \"de-DE\"" } ] }
   }
