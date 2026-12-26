@@ -237,6 +237,22 @@ namespace egtools::functions
 
         // 내장 공휴일 계산 본체 — KOREANHOLIDAYS UDF와 리본 달력이 공유
         // (KoreanHolidays.h egtools::dates::builtinHolidays가 이 함수로 위임).
+        //
+        // 1948년(정부 수립) 이후는 「관공서의 공휴일에 관한 건/규정」 연혁을 따른다.
+        // 연도별 개정(공포일 기준, 그해 해당 날짜에 실제 적용되었는지로 판정):
+        //   1949-06-04 제정(제124호): 국경일(3/1·7/17·8/15·10/3)·1/1~3·4/5·추석·
+        //              10/9·12/25. 1948년은 규정 제정 전이라 이 목록을 준용한다.
+        //   1950 +국제연합일(10/24)        1956 +현충일
+        //   1959-03-27 일요일과 겹치면 익일 휴무 → 1961-01-01 폐지
+        //   1960 식목일→사방의 날(그해만 3/21), 1961-02-27 식목일 환원
+        //   1975 +어린이날·석가탄신일       1976 국제연합일→국군의 날(10/1)
+        //   1985 +민속의 날(음력 1/1)       1986 +추석 다음날
+        //   1989-02-01 설날·추석 3일, 1/3 제외, 연휴 외 공휴일 익일 휴무
+        //   1991 국군의 날·한글날 제외, 익일 휴무 폐지    1999 1/2 제외
+        //   2006 식목일 제외   2008 제헌절 제외   2013 한글날 복귀
+        //   2014 설·추석·어린이날 대체   2021 광복절·개천절·한글날 대체
+        //   2022 삼일절 대체   2023 석가탄신일·성탄절 대체   2026 노동절·제헌절
+        // 1947년 이전은 근거 규정이 없어 종전 결과(참고용)를 유지한다.
         void buildHolidayList(int year, bool mayDay, bool ko,
                               std::map<int, std::wstring>& list)
         {
@@ -257,50 +273,91 @@ namespace egtools::functions
                 add(s + i, name + (ko ? L" 대체공휴일" : L" Substitute Holiday"));
             };
 
+            const bool preRepublic = year < 1948;
+            // 시행 연도 구간 판정(from~to, 양끝 포함).
+            auto during = [&](int from, int to) { return year >= from && year <= to; };
+
             int d;
             add(toSerial(year, 1, 1), ko ? L"새해첫날" : L"New Year's Day");
+            if (during(1948, 1998))
+                add(toSerial(year, 1, 2), ko ? L"신정연휴" : L"New Year Holiday");
+            if (during(1948, 1989))   // 1989-02-01 개정이라 1989년 1/3까지 휴일
+                add(toSerial(year, 1, 3), ko ? L"신정연휴" : L"New Year Holiday");
 
             d = toSerial(year, 3, 1);
             if (year >= 2022 && isHol(d)) addSub(d, ko ? L"삼일절" : L"Independence Movement Day");
             add(d, ko ? L"삼일절" : L"Independence Movement Day");
 
-            if (year < 2006) add(toSerial(year, 4, 5), ko ? L"식목일" : L"Arbor Day");
+            if (year == 1960)
+                add(toSerial(year, 3, 21), ko ? L"사방의 날" : L"Erosion Control Day");
+            else if (year < 2006)
+                add(toSerial(year, 4, 5), ko ? L"식목일" : L"Arbor Day");
 
             if ((year >= 1994 || year < 1958) && mayDay)
-                add(toSerial(year, 5, 1), ko ? L"노동절" : L"Labor Day");
-            else if (year >= 1963 && mayDay)
-                add(toSerial(year, 3, 10), ko ? L"근로자의 날" : L"Labor Day");
+            {
+                // 2026년부터 법정 공휴일 + 대체공휴일 적용(법률 제21543호,
+                // 대통령령 제36290호).
+                d = toSerial(year, 5, 1);
+                if (year >= 2026 && isHol(d)) addSub(d, ko ? L"노동절" : L"Labor Day");
+                add(d, ko ? L"노동절" : L"Labor Day");
+            }
+            else if (year >= 1959 && mayDay)
+                // 3/10 노동절(1959~). 1963-04-17 법 제정으로 1964년부터 '근로자의 날'.
+                add(toSerial(year, 3, 10),
+                    !ko ? L"Labor Day" : year >= 1964 ? L"근로자의 날" : L"노동절");
 
             d = toSerial(year, 5, 5);
             if (year > 2013 && isHol(d)) addSub(d, ko ? L"어린이날" : L"Children's Day");
-            add(d, ko ? L"어린이날" : L"Children's Day");
+            if (preRepublic || year >= 1975)
+                add(d, ko ? L"어린이날" : L"Children's Day");
 
-            add(toSerial(year, 6, 6), ko ? L"현충일" : L"Memorial Day");
+            if (preRepublic || year >= 1956)
+                add(toSerial(year, 6, 6), ko ? L"현충일" : L"Memorial Day");
 
             if (year < 2008 || year >= 2026)
-                add(toSerial(year, 7, 17), ko ? L"제헌절" : L"Constitution Day");
+            {
+                // 2026년 공휴일 재지정 + 대체공휴일 적용(법률 제21338호,
+                // 대통령령 제36290호).
+                d = toSerial(year, 7, 17);
+                if (year >= 2026 && isHol(d)) addSub(d, ko ? L"제헌절" : L"Constitution Day");
+                add(d, ko ? L"제헌절" : L"Constitution Day");
+            }
 
             d = toSerial(year, 8, 15);
-            if (year >= 2022 && isHol(d)) addSub(d, ko ? L"광복절" : L"Liberation Day");
+            if (year >= 2021 && isHol(d)) addSub(d, ko ? L"광복절" : L"Liberation Day");
             add(d, ko ? L"광복절" : L"Liberation Day");
 
+            if (during(1976, 1990))
+            {
+                d = toSerial(year, 10, 1);
+                add(d, ko ? L"국군의 날" : L"Armed Forces Day");
+                // 1989-02-01~1990년 익일휴무제(설·추석 연휴 제외). 시행 기간 중
+                // 일요일과 겹친 공휴일은 1989-10-01 하나뿐이다.
+                if (year == 1989) addSub(d, ko ? L"국군의 날" : L"Armed Forces Day");
+            }
+
             d = toSerial(year, 10, 3);
-            if (year >= 2022 && isHol(d)) addSub(d, ko ? L"개천절" : L"National Foundation Day");
+            if (year >= 2021 && isHol(d)) addSub(d, ko ? L"개천절" : L"National Foundation Day");
             add(d, ko ? L"개천절" : L"National Foundation Day");
 
-            if (year >= 2013)
+            if (during(1948, 1990) || year >= 2013)
             {
                 d = toSerial(year, 10, 9);
-                if (year >= 2022 && isHol(d)) addSub(d, ko ? L"한글날" : L"Hangul Day");
+                if (year >= 2021 && isHol(d)) addSub(d, ko ? L"한글날" : L"Hangul Day");
                 add(d, ko ? L"한글날" : L"Hangul Day");
             }
+
+            if (during(1950, 1975))
+                add(toSerial(year, 10, 24), ko ? L"국제연합일" : L"United Nations Day");
 
             d = toSerial(year, 12, 25);
             if (year >= 2023 && isHol(d)) addSub(d, ko ? L"성탄절" : L"Christmas");
             add(d, ko ? L"성탄절" : L"Christmas");
 
             // 음력 공휴일: 설날(1/1)·석가탄신일(4/8)·추석(8/15).
-            if (lunarNewYearSerial(year, 1, 1, d))
+            if (during(1985, 1988) && lunarNewYearSerial(year, 1, 1, d))
+                add(d, ko ? L"민속의 날" : L"Folk Day");
+            else if ((preRepublic || year >= 1989) && lunarNewYearSerial(year, 1, 1, d))
             {
                 if (year > 2013 && (isHol(d) || d % 7 == 2 /*월*/))
                     addSub(d + 1, ko ? L"설날" : L"Lunar New Year");
@@ -308,7 +365,7 @@ namespace egtools::functions
                 add(d, ko ? L"설날" : L"Lunar New Year");
                 add(d + 1, ko ? L"설날연휴" : L"Lunar New Year Holiday");
             }
-            if (lunarNewYearSerial(year, 4, 8, d))
+            if ((preRepublic || year >= 1975) && lunarNewYearSerial(year, 4, 8, d))
             {
                 if (year >= 2023 && isHol(d)) addSub(d, ko ? L"석가탄신일" : L"Buddha's Birthday");
                 add(d, ko ? L"석가탄신일" : L"Buddha's Birthday");
@@ -317,9 +374,21 @@ namespace egtools::functions
             {
                 if (year > 2013 && (isHol(d) || d % 7 == 2))
                     addSub(d + 1, ko ? L"추석" : L"Chuseok");
-                add(d - 1, ko ? L"추석연휴" : L"Chuseok Holiday");
+                if (preRepublic || year >= 1989)
+                    add(d - 1, ko ? L"추석연휴" : L"Chuseok Holiday");
                 add(d, ko ? L"추석" : L"Chuseok");
-                add(d + 1, ko ? L"추석연휴" : L"Chuseok Holiday");
+                if (preRepublic || year >= 1986)
+                    add(d + 1, ko ? L"추석연휴" : L"Chuseok Holiday");
+            }
+
+            // 1959-03-27~1960-12-31: "일요일과 일요일 이외의 공휴일이 중복되는
+            // 때에는 그 익일도 공휴일로 한다"(대통령령 제1461호).
+            if (during(1959, 1960))
+            {
+                const auto base = list;
+                for (const auto& [s, name] : base)
+                    if (s % 7 == 1 /*일*/ && s >= toSerial(1959, 3, 27))
+                        add(s + 1, name + (ko ? L" 대체공휴일" : L" Substitute Holiday"));
             }
         }
 
@@ -381,6 +450,18 @@ namespace egtools::functions
             if (!apiKey.empty() && !apiError.empty())
                 return returnValue(ExcelObj(std::wstring_view(
                     L"ERROR: 공휴일 API - " + apiError)));
+
+            // 노동절=FALSE: 2026년부터 노동절이 법정 공휴일이라 API가 5/1과 그
+            // 대체공휴일을 되돌려 넣을 수 있다. 노동절 때문에만 생기는 날짜
+            // (포함 계산 − 제외 계산)를 병합 결과에서 뺀다.
+            if (!mayDay)
+            {
+                std::map<int, std::wstring> without, with;
+                buildHolidayList(year, false, ko, without);
+                buildHolidayList(year, true, ko, with);
+                for (const auto& [s, name] : with)
+                    if (!without.count(s)) list.erase(s);
+            }
 
             std::vector<ExcelObj> vals;
             vals.reserve(list.size() * (withName ? 2 : 1));

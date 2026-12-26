@@ -1589,7 +1589,8 @@
             ]
         ],
         "notes": [
-            "Substitute-holiday rules are applied per their effective years (Children's Day 2014+, Mar 1/Liberation/Foundation Day 2022+, Buddha's Birthday and Christmas 2023+).",
+            "From 1948 on, each year follows the public-holiday regulation in force at the time (e.g. Arbor Day to 2005, replaced by Erosion Control Day in 1960 / Constitution Day to 2007 and 2026+ / Hangul Day to 1990 and 2013+ / Armed Forces Day 1976-1990 / United Nations Day 1950-1975 / Lunar New Year 1985+, three days from 1989). 1948 predates the 1949 regulation and uses the 1949 list; results for 1947 and earlier are for reference only. Past temporary holidays and election days are not in the built-in calculation.",
+            "Substitute-holiday rules are applied per their effective years (next-day holidays Mar 27, 1959-1960 and 1989-1990, Children's Day 2014+, Liberation/Foundation/Hangul Day 2021+, Mar 1 2022+, Buddha's Birthday and Christmas 2023+, Labor Day and Constitution Day 2026+).",
             "Holiday names follow the add-in language setting (Korean/English); holidays falling on the same day are merged with commas.",
             "Lunar holidays (Lunar New Year, Buddha's Birthday, Chuseok) use the built-in lunar table (918-2050).",
             "The api_key argument has three uses. **Omit it** (the default) and the stored data.go.kr key is used to query the holiday API, merging in items the built-in calculation lacks — temporary holidays, election days; without a key, or when the lookup fails, only the built-in result is returned (the formula does not break). **Pass a key string** and it is stored and used; if the lookup then fails the cell shows `ERROR: 공휴일 API - <reason>` with the cause (no key / key rejected plus the server message / connection failure / no items in the response). **Pass 0** and the API is never called — the built-in calculation only, with no network access.",
