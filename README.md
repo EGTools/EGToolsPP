@@ -17,11 +17,11 @@ Excel 2010~2021 어디서든 동일하게 사용할 수 있습니다. 설치 파
 
 ## 주요 기능
 
-- **함수 128개** — 최신 Excel 호환 69개: 조회(`XLOOKUP`/`XMATCH`), 동적배열(`FILTER`/`SORT`/`UNIQUE`/`SEQUENCE`),
+- **함수 133개** — 최신 Excel 호환 73개: 조회(`XLOOKUP`/`XMATCH`), 동적배열(`FILTER`/`SORT`/`UNIQUE`/`SEQUENCE`),
   배열 조작(`VSTACK`/`TAKE`/`WRAPROWS` 등), 텍스트(`TEXTSPLIT`/`TEXTBEFORE`/`TEXTJOIN`),
   집계(`GROUPBY`/`PIVOTBY`/`MAXIFS`), 정규식(`REGEXTEST`/`REGEXEXTRACT`/`REGEXREPLACE`),
   웹(`WEBSERVICE`/`FILTERXML`), 논리·정보·수학·비트 함수와 `LET`, `IMAGE`까지 +
-  Google Sheets 호환 7개(`QUERY`/`GOOGLETRANSLATE`/`IMPORT*`) + EGTools 고유 함수 52개
+  Google Sheets 호환 7개(`QUERY`/`GOOGLETRANSLATE`/`IMPORT*`) + EGTools 고유 함수 53개
 - **버전 적응 이름 등록** — 호스트에 내장 함수가 있으면 `EG.` 접두사로, 없으면 원래 이름
   그대로 등록되어 구버전에서 드롭인(drop-in)으로 동작
 - **동적배열 Spill 호환** — 최신 Excel에서는 네이티브 spill, 구버전에서는 자동 CSE 배열

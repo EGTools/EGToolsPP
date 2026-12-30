@@ -35,7 +35,7 @@ Devuelve un texto único (escalar) unido con el separador. Si algún valor, el s
 ## Notas
 
 - Si se omite el argumento ignore_empty, se trata como TRUE.
-- Se admiten hasta 255 argumentos de texto.
+- Se admiten hasta 243 argumentos de texto.
 - Un separador en matriz se usa en rotación; p. ej., {"-";"+"} aplica -, +, -, … por turnos.
 - Función relacionada: CONCAT
 - Compatibilidad: Excel 2010+. En versiones antiguas sin la función nativa se registra como `TEXTJOIN` (sustitución directa); en Excel moderno que ya la incluye se registra como `EG.TEXTJOIN`.

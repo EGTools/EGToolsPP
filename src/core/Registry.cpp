@@ -30,6 +30,7 @@ namespace egtools::functions {
     void registerColor();      // FxColor.cpp
     void registerPublicApi();  // FxPublicApi.cpp
     void registerListCompat(); // FxListCompat.cpp
+    void registerBigNumber();  // FxBigNumber.cpp
 }
 
 namespace egtools::core
@@ -124,12 +125,17 @@ namespace egtools::core
             return spec.head + spec.tail
                  + (cap - spec.head - spec.tail) / spec.period * spec.period;
         };
-        const int top = spec.max;
+        // xlfRegister takes at most 255 operands in total: 10 fixed ones plus one
+        // help string per argument (xlOil passes them all), so 245 arguments is
+        // the real ceiling. Asking for more always fails and used to drop every
+        // variadic function to the 60-repetition fallback below.
+        constexpr int kMaxRegisterArgs = 245;
+        const int top = (std::min)(spec.max, kMaxRegisterArgs);
         for (int cap : { aligned(top),
                          aligned((std::min)(top, spec.head + 60 * spec.period + spec.tail)),
                          aligned((std::min)(top, spec.head + 8 * spec.period + spec.tail)),
                          floorN })
-            if (cap <= spec.max && attempt((size_t)cap)) return;
+            if (cap <= top && attempt((size_t)cap)) return;
     }
 
     void registerFunctions()
@@ -167,6 +173,7 @@ namespace egtools::core
         group(egtools::functions::registerColor);      // DISPLAYCOLOR/COUNTIFCOLOR/SUMIFCOLOR/ISVISIBLE/VISIBLEAGGR/ILOOKUP (plan/22 B3)
         group(egtools::functions::registerPublicApi);  // SEARCHADDRESS/BRNSTATUS/GEO*/ADDRESSMAP (plan/22 B4, 키=HKCU ApiKeys)
         group(egtools::functions::registerListCompat); // HAS/HASANY/HASALL/FLATTEN — 셀 내 목록 텍스트 호환 (plan/27)
+        group(egtools::functions::registerBigNumber);  // BIGNUMBER — 15자리 초과 사칙연산·통계
     }
 
     void unregisterFunctions()

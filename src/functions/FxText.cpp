@@ -229,7 +229,7 @@ namespace egtools::functions
                 });
             });
 
-        // TEXTJOIN(delimiter, ignore_empty, text1, …) — variadic up to 255 args.
+        // TEXTJOIN(delimiter, ignore_empty, text1, …) — variadic up to 245 args.
         egtools::core::registerRawFn(L"TEXTJOIN",
             [](const FuncInfo& info, const ExcelObj** args) -> ExcelObj*
             {

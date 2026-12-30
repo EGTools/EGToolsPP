@@ -106,7 +106,7 @@
 - [IMPORTRANGE](functions/google/IMPORTRANGE.md)
 - [QUERY](functions/google/QUERY.md)
 
-## EGTools 전용 함수 (52)
+## EGTools 전용 함수 (53)
 
 ### 조회·참조 (3)
 
@@ -114,9 +114,10 @@
 - [ILOOKUP](functions/eg-lookup/ILOOKUP.md)
 - [MVLOOKUP](functions/eg-lookup/MVLOOKUP.md)
 
-### 데이터·배열 (4)
+### 데이터·배열 (5)
 
 - [ADVANCEDFILTER](functions/eg-data/ADVANCEDFILTER.md)
+- [BIGNUMBER](functions/eg-data/BIGNUMBER.md)
 - [EXPLODE](functions/eg-data/EXPLODE.md)
 - [TEXTNUMSORT](functions/eg-data/TEXTNUMSORT.md)
 - [UNPIVOT](functions/eg-data/UNPIVOT.md)

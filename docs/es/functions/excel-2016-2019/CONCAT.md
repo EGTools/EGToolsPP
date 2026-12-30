@@ -31,5 +31,5 @@ Devuelve un único valor de texto (escalar) que concatena todos los argumentos (
 ## Notas
 
 - Concatena sin separador; si se necesita un separador, use TEXTJOIN.
-- Admite hasta 255 argumentos.
+- Admite hasta 245 argumentos.
 - Compatibilidad: Excel 2010+. En versiones antiguas sin la función nativa se registra como `CONCAT` (sustitución directa); en Excel moderno que ya la incluye se registra como `EG.CONCAT`.

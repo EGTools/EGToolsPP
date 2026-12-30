@@ -106,7 +106,7 @@ Referencia detallada de cada función. Al hacer clic en el nombre de una funció
 - [IMPORTRANGE](functions/google/IMPORTRANGE.md)
 - [QUERY](functions/google/QUERY.md)
 
-## Funciones exclusivas de EGTools (52)
+## Funciones exclusivas de EGTools (53)
 
 ### Búsqueda y referencia (3)
 
@@ -114,9 +114,10 @@ Referencia detallada de cada función. Al hacer clic en el nombre de una funció
 - [ILOOKUP](functions/eg-lookup/ILOOKUP.md)
 - [MVLOOKUP](functions/eg-lookup/MVLOOKUP.md)
 
-### Datos y matrices (4)
+### Datos y matrices (5)
 
 - [ADVANCEDFILTER](functions/eg-data/ADVANCEDFILTER.md)
+- [BIGNUMBER](functions/eg-data/BIGNUMBER.md)
 - [EXPLODE](functions/eg-data/EXPLODE.md)
 - [TEXTNUMSORT](functions/eg-data/TEXTNUMSORT.md)
 - [UNPIVOT](functions/eg-data/UNPIVOT.md)

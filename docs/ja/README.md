@@ -106,7 +106,7 @@
 - [IMPORTRANGE](functions/google/IMPORTRANGE.md)
 - [QUERY](functions/google/QUERY.md)
 
-## EGTools 専用関数 (52)
+## EGTools 専用関数 (53)
 
 ### 検索・参照 (3)
 
@@ -114,9 +114,10 @@
 - [ILOOKUP](functions/eg-lookup/ILOOKUP.md)
 - [MVLOOKUP](functions/eg-lookup/MVLOOKUP.md)
 
-### データ・配列 (4)
+### データ・配列 (5)
 
 - [ADVANCEDFILTER](functions/eg-data/ADVANCEDFILTER.md)
+- [BIGNUMBER](functions/eg-data/BIGNUMBER.md)
 - [EXPLODE](functions/eg-data/EXPLODE.md)
 - [TEXTNUMSORT](functions/eg-data/TEXTNUMSORT.md)
 - [UNPIVOT](functions/eg-data/UNPIVOT.md)

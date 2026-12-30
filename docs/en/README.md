@@ -106,7 +106,7 @@ Per-function reference. Clicking a function name in the IntelliSense tooltip ope
 - [IMPORTRANGE](functions/google/IMPORTRANGE.md)
 - [QUERY](functions/google/QUERY.md)
 
-## EGTools-only functions (52)
+## EGTools-only functions (53)
 
 ### Lookup & Reference (3)
 
@@ -114,9 +114,10 @@ Per-function reference. Clicking a function name in the IntelliSense tooltip ope
 - [ILOOKUP](functions/eg-lookup/ILOOKUP.md)
 - [MVLOOKUP](functions/eg-lookup/MVLOOKUP.md)
 
-### Data & Arrays (4)
+### Data & Arrays (5)
 
 - [ADVANCEDFILTER](functions/eg-data/ADVANCEDFILTER.md)
+- [BIGNUMBER](functions/eg-data/BIGNUMBER.md)
 - [EXPLODE](functions/eg-data/EXPLODE.md)
 - [TEXTNUMSORT](functions/eg-data/TEXTNUMSORT.md)
 - [UNPIVOT](functions/eg-data/UNPIVOT.md)

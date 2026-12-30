@@ -73,7 +73,7 @@ namespace egtools::functions
                     value, valueIfNa);
             });
 
-        // XOR(logical1, [logical2], …) — 네이티브와 동일한 가변 인수(최대 254).
+        // XOR(logical1, [logical2], …) — 네이티브와 동일한 가변 인수(최대 245 — Registry.cpp 한도).
         egtools::core::registerRawFn(L"XOR",
             [](const xloil::FuncInfo& info, const ExcelObj** args) -> ExcelObj*
             {

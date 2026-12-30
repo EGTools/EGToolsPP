@@ -502,7 +502,7 @@ namespace egtools::ribbon
                    L"</group></tab>";
             }
 
-            xml += L"<tab id=\"egpp.tab\" insertBeforeMso=\"TabHome\" getLabel=\"GetLabel\">";
+            xml += L"<tab id=\"egpp.tab\" insertAfterMso=\"TabHome\" getLabel=\"GetLabel\">";
             for (const auto& g : kGroups)
             {
                 xml += L"<group id=\"";

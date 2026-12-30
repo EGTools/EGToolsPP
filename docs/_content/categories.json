@@ -156,6 +156,7 @@
   "ARRAYTOTEXT": "excel-2024",
   "BARCODE": "eg-image",
   "BASE": "excel-2013",
+  "BIGNUMBER": "eg-data",
   "BITAND": "excel-2013",
   "BITLSHIFT": "excel-2013",
   "BITOR": "excel-2013",

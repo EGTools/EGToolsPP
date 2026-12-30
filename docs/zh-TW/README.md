@@ -106,7 +106,7 @@
 - [IMPORTRANGE](functions/google/IMPORTRANGE.md)
 - [QUERY](functions/google/QUERY.md)
 
-## EGTools 專用函數 (52)
+## EGTools 專用函數 (53)
 
 ### 查閱與參照 (3)
 
@@ -114,9 +114,10 @@
 - [ILOOKUP](functions/eg-lookup/ILOOKUP.md)
 - [MVLOOKUP](functions/eg-lookup/MVLOOKUP.md)
 
-### 資料與陣列 (4)
+### 資料與陣列 (5)
 
 - [ADVANCEDFILTER](functions/eg-data/ADVANCEDFILTER.md)
+- [BIGNUMBER](functions/eg-data/BIGNUMBER.md)
 - [EXPLODE](functions/eg-data/EXPLODE.md)
 - [TEXTNUMSORT](functions/eg-data/TEXTNUMSORT.md)
 - [UNPIVOT](functions/eg-data/UNPIVOT.md)

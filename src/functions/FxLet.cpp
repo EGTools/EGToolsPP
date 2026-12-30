@@ -219,8 +219,8 @@ namespace egtools::functions
 
     void registerLet()
     {
-        // Variadic: name/value pairs + final calculation, up to Excel's 255-arg
-        // limit (127 pairs + calculation; see en.json "repeat"). The declared args
+        // Variadic: name/value pairs + final calculation, up to the 245-arg
+        // registration limit (122 pairs + calculation; see en.json "repeat"). The declared args
         // are placeholders — their runtime values are ignored; doLet() reads the
         // caller's formula text. macro=true so xlfCaller/xlfGetCell work.
         egtools::core::registerRawFn(L"LET",

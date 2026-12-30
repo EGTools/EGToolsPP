@@ -35,7 +35,7 @@ Returns a single text value (scalar) joined with the delimiter. If any value, de
 ## Notes
 
 - Omitting ignore_empty is treated as TRUE.
-- Up to 255 text arguments are supported.
+- Up to 243 text arguments are supported.
 - An array delimiter is used in rotation — e.g. {"-";"+"} applies -, +, -, … in turn.
 - Related function: CONCAT
 - Supported: Excel 2010+. Registered as `TEXTJOIN` (drop-in) on hosts without the native function, and as `EG.TEXTJOIN` on modern Excel that has it.

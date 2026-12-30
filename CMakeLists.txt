@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.21)
 
 project(EGToolsPP
-  VERSION 1.8
+  VERSION 1.9
   DESCRIPTION "Modern Excel functions for legacy Excel as a single static .xll add-in"
   LANGUAGES CXX C)
 
@@ -66,6 +66,7 @@ set(EG_SOURCES
   src/functions/FxColor.cpp
   src/functions/FxPublicApi.cpp
   src/functions/FxListCompat.cpp
+  src/functions/FxBigNumber.cpp
   src/intellisense/IntelliSense.cpp
   src/intellisense/FormulaParser.cpp
   src/intellisense/Catalog.cpp
@@ -233,6 +234,15 @@ set_property(TARGET eg_barcode_selftest PROPERTY
 add_executable(eg_agg_selftest EXCLUDE_FROM_ALL tools/aggregate_selftest.cpp)
 target_include_directories(eg_agg_selftest PRIVATE src)
 set_property(TARGET eg_agg_selftest PROPERTY
+  MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
+# BIGNUMBER arithmetic core self-test (BigDecimal.h, no Excel/xlOil) — diffed
+# against Python big integers by tools/dev/bignum_check.py. Never shipped.
+add_executable(eg_bignum_selftest EXCLUDE_FROM_ALL tools/bignum_selftest.cpp)
+target_include_directories(eg_bignum_selftest PRIVATE src)
+target_compile_options(eg_bignum_selftest PRIVATE /utf-8)
+target_compile_definitions(eg_bignum_selftest PRIVATE NOMINMAX)
+set_property(TARGET eg_bignum_selftest PROPERTY
   MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 # --- Place artifact into dist/ (Release: UPX-packed by default) --------------

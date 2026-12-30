@@ -148,7 +148,7 @@ namespace egtools::functions
 
     void registerAgg()
     {
-        // IFS(cond1, val1, cond2, val2, …) — variadic up to 254 args (127 pairs).
+        // IFS(cond1, val1, cond2, val2, …) — variadic up to 244 args (122 pairs).
         // 조건·값 전 인수가 원소별 리프팅된다: =IFS(A1:A5>3,"큰",TRUE,"작은") →
         // 5개 배열(네이티브 정합, plan/22 U09).
         egtools::core::registerRawFn(L"IFS",

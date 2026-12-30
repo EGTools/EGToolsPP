@@ -409,6 +409,7 @@
     "RESTAPI": { "desc": "呼叫 REST API 並傳回回應文字。", "args": [ { "name": "網址", "help": "API URL(含 GET 參數)" }, { "name": "方法", "help": "\"GET\"(預設)、\"POST\"、\"PUT\"、\"PATCH\"、\"DELETE\" 等" }, { "name": "要求標頭", "help": "名稱/值兩欄範圍" }, { "name": "要求本文", "help": "要求本文文字" } ] },
     "EXRATE": { "desc": "查詢指定日期的韓元基準匯率(最多回溯 10 天)。", "args": [ { "name": "貨幣", "help": "3 位代碼，如 USD(預設)、EUR、JPY…" }, { "name": "日期", "help": "日期或日期文字，如 \"2026-11-20\"(預設: 今天) — 無法解析時傳回 #VALUE!" } ] },
     "IMPORTTEXT": { "desc": "將文字檔(本機路徑/URL)匯入為陣列。", "args": [ { "name": "路徑", "help": "本機檔案路徑或 URL" }, { "name": "分隔符", "help": "分隔文字(預設 Tab)，{1,3} 等遞增數字為固定寬度欄" }, { "name": "略過列", "help": "略過的列數 — 負數從末尾" }, { "name": "擷取列", "help": "擷取的列數 — 負數從末尾" }, { "name": "編碼", "help": "預設 \"utf-8\" — windows-1252、euc-kr 等" }, { "name": "地區設定", "help": "數字解析地區，如 \"de-DE\"" } ] },
-    "IMPORTCSV": { "desc": "將 CSV 檔(本機路徑/URL)匯入為陣列 — 逗號分隔、UTF-8。", "args": [ { "name": "路徑", "help": "本機檔案路徑或 URL" }, { "name": "略過列", "help": "略過的列數 — 負數從末尾" }, { "name": "擷取列", "help": "擷取的列數 — 負數從末尾" }, { "name": "地區設定", "help": "數字解析地區，如 \"de-DE\"" } ] }
+    "IMPORTCSV": { "desc": "將 CSV 檔(本機路徑/URL)匯入為陣列 — 逗號分隔、UTF-8。", "args": [ { "name": "路徑", "help": "本機檔案路徑或 URL" }, { "name": "略過列", "help": "略過的列數 — 負數從末尾" }, { "name": "擷取列", "help": "擷取的列數 — 負數從末尾" }, { "name": "地區設定", "help": "數字解析地區，如 \"de-DE\"" } ] },
+    "BIGNUMBER": { "desc": "精確計算超出 Excel 15 位限制的大數。結果超過 15 位時，以帶千分位符號的文字傳回。", "args": [ { "name": "運算", "help": "運算子或函數文字: + - * / SUM AVERAGE MAX MIN STDEV.S STDEV.P VAR.S VAR.P PRODUCT COUNT MEDIAN MOD POWER" }, { "name": "小數位數", "help": "四捨五入的小數位數；省略時傳回精確值(除法、平均值、標準差、變異數、負指數為 0)" }, { "name": "值1", "help": "數字、數字文字(可用 1,234,567)或範圍；16 位以上請以文字輸入" } ] }
   }
 }

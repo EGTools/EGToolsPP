@@ -31,5 +31,5 @@ Returns a single text value (scalar) concatenating every argument (including ran
 ## Notes
 
 - No delimiter is inserted; use TEXTJOIN when you need one.
-- Up to 255 arguments are supported.
+- Up to 245 arguments are supported.
 - Supported: Excel 2010+. Registered as `CONCAT` (drop-in) on hosts without the native function, and as `EG.CONCAT` on modern Excel that has it.
